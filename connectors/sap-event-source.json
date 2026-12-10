@@ -1,0 +1,15 @@
+{
+  "name": "sap-event-file-source",
+  "config": {
+    "connector.class": "org.apache.kafka.connect.file.FileStreamSourceConnector",
+    "tasks.max": "1",
+    "file": "/tmp/sap-order-events.jsonl",
+    "topic": "sap.events.raw",
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "transforms": "routeSapTopic",
+    "transforms.routeSapTopic.type": "org.apache.kafka.connect.transforms.RegexRouter",
+    "transforms.routeSapTopic.regex": "^sap\\.events\\.raw$",
+    "transforms.routeSapTopic.replacement": "sap.orders.raw"
+  }
+}

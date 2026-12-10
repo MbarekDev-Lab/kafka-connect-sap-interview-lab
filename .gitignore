@@ -1,0 +1,20 @@
+# Build output and local runtime state
+target/
+data/
+logs/
+*.log
+.env
+.env.*
+!.env.example
+
+# Local editor and operating-system files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Existing upstream/reference demo material; keep it out of this lab
+/README.adoc
+/demo_zero-to-hero-with-kafka-connect.adoc
+/schemas_smt_etc.adoc

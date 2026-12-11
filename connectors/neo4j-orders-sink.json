@@ -1,0 +1,23 @@
+{
+  "name": "neo4j-orders-sink",
+  "config": {
+    "connector.class": "streams.kafka.connect.sink.Neo4jSinkConnector",
+    "tasks.max": "1",
+    "topics": "interview.orders.v1",
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "false",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false",
+    "neo4j.server.uri": "bolt://neo4j:7687",
+    "neo4j.authentication.basic.username": "neo4j",
+    "neo4j.authentication.basic.password": "connect123",
+    "kafka.bootstrap.servers": "kafka:29092",
+    "neo4j.topic.cypher.interview.orders.v1": "MERGE (city:City {name: event.customer_city}) MERGE (customer:Customer {name: event.customer_name}) MERGE (vehicle:Vehicle {make: event.vehicle_make, model: event.vehicle_model}) MERGE (customer)-[:LIVES_IN]->(city) MERGE (customer)-[:ORDERED {orderId: event.order_id, amountUsd: event.order_amount_usd, status: event.status}]->(vehicle)",
+    "errors.tolerance": "all",
+    "errors.log.enable": "true",
+    "errors.log.include.messages": "true",
+    "errors.deadletterqueue.topic.name": "dlq.neo4j.orders",
+    "errors.deadletterqueue.context.headers.enable": "true",
+    "errors.deadletterqueue.topic.replication.factor": "1"
+  }
+}

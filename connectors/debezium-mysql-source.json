@@ -1,0 +1,30 @@
+{
+  "name": "mysql-order-cdc-source-json",
+  "config": {
+    "connector.class": "io.debezium.connector.mysql.MySqlConnector",
+    "tasks.max": "1",
+    "database.hostname": "mysql",
+    "database.port": "3306",
+    "database.user": "debezium",
+    "database.password": "dbz",
+    "database.server.id": "223344",
+    "topic.prefix": "lab",
+    "database.include.list": "interview",
+    "table.include.list": "interview.orders",
+    "schema.history.internal.kafka.bootstrap.servers": "kafka:29092",
+    "schema.history.internal.kafka.topic": "dbhistory.interview",
+    "include.schema.changes": "false",
+    "decimal.handling.mode": "double",
+    "transforms": "unwrap,routeTopic",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "false",
+    "transforms.unwrap.delete.handling.mode": "rewrite",
+    "transforms.routeTopic.type": "org.apache.kafka.connect.transforms.RegexRouter",
+    "transforms.routeTopic.regex": ".*",
+    "transforms.routeTopic.replacement": "interview.orders.v1",
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "false",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false"
+  }
+}

@@ -1,11 +1,16 @@
 # Build output and local runtime state
 target/
-data/
 logs/
 *.log
 .env
 .env.*
 !.env.example
+
+# Local runtime database/export files, while retaining source setup scripts
+data/runtime/
+data/*.dump
+data/*.csv
+/data/02_populate_more_orders.sh
 
 # Local editor and operating-system files
 .idea/

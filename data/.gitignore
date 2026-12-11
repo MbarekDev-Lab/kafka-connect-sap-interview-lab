@@ -1,0 +1,3 @@
+# Keep runtime exports out of Git.
+runtime/
+*.dump
